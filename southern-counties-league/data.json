@@ -1,7 +1,7 @@
 {
   "state": {
     "competition": "Southern Counties Girls' League 2026/27",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-20",
     "teams": 7,
     "total_matches": 42,
     "model": {
@@ -19,8 +19,8 @@
       "sensitivity": "Second seed differs by less than one percentage point per team.",
       "publication_status": "Historical 15 November forecast; not recalculated or displayed."
     },
-    "recorded_results": 15,
-    "total_matches_basis": "15 published results and 27 remaining listed fixtures."
+    "recorded_results": 16,
+    "total_matches_basis": "16 published results and 26 remaining listed fixtures."
   },
   "standings": [
     [
@@ -65,13 +65,23 @@
     ],
     [
       "Gloucester",
-      5,
+      6,
       1,
       1,
+      4,
+      18,
+      15,
+      9
+    ],
+    [
+      "Woking",
       3,
-      16,
-      11,
-      8
+      1,
+      0,
+      2,
+      9,
+      10,
+      5
     ],
     [
       "Wycombe",
@@ -82,16 +92,6 @@
       0,
       22,
       3
-    ],
-    [
-      "Woking",
-      2,
-      0,
-      0,
-      2,
-      5,
-      8,
-      2
     ]
   ],
   "results": [
@@ -199,6 +199,13 @@
       3,
       "Dacorum",
       "2026-12-05"
+    ],
+    [
+      "Woking",
+      4,
+      2,
+      "Gloucester",
+      "2026-12-19"
     ]
   ],
   "probabilities": [
@@ -291,21 +298,15 @@
     ],
     [
       "Wycombe",
-      "St Albans",
+      "Reigate & Banstead",
       null,
       "Postponed"
     ],
     [
-      "Woking",
-      "Gloucester",
-      "2026-12-19",
-      "Scheduled"
-    ],
-    [
       "Wycombe",
-      "Reigate & Banstead",
-      "2026-12-19",
-      "Scheduled"
+      "St Albans",
+      null,
+      "Postponed"
     ],
     [
       "Dacorum",
@@ -437,8 +438,8 @@
   "source": {
     "url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
     "name": "Southern Counties live competition on LeagueHub365",
-    "checked_on": "2026-12-07",
+    "checked_on": "2026-12-20",
     "cross_check_url": "https://www.gpsfa.com/cups/berkshire-league/",
-    "latest_check": "LeagueHub365 fixture and standings screenshots supplied 7 December confirm the 5 December Reigate & Banstead result and all seven standings rows."
+    "latest_check": "LeagueHub365 confirms Woking 4–2 Gloucester on 19 December and Wycombe v Reigate & Banstead postponed. All seven standings rows verified."
   }
 }
