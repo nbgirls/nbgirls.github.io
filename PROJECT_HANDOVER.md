@@ -4,8 +4,8 @@ Season 2026/27. Recovery baseline checked 10 November 2026.
 
 ## Production
 
-- [Repository](https://github.com/PJ-4CPO/esfa-girls-national-ko-2026-27) and [live GitHub Pages tracker](https://pj-4cpo.github.io/esfa-girls-national-ko-2026-27/).
-- The recovery audit matched the four live HTML pages and four data feeds to [commit ae2ae16 on main](https://github.com/PJ-4CPO/esfa-girls-national-ko-2026-27/commit/ae2ae16f5e50ae2beefcc1fa5354d146d0d2f09a) and its [Pages deployment](https://github.com/PJ-4CPO/esfa-girls-national-ko-2026-27/actions/runs/40952046518). Check the latest deployment for the current production commit when resuming.
+- [Repository](https://github.com/nbgirls/nbgirls.github.io) and [live GitHub Pages tracker](https://nbgirls.github.io/).
+- The recovery audit matched the four live HTML pages and four data feeds to [commit ae2ae16 on main](https://github.com/nbgirls/nbgirls.github.io/commit/ae2ae16f5e50ae2beefcc1fa5354d146d0d2f09a) and its [Pages deployment](https://github.com/nbgirls/nbgirls.github.io/actions/runs/40952046518). Check the latest deployment for the current production commit when resuming.
 - The tracker is static HTML, CSS and JSON. Serve the repository root locally with `python3 -m http.server 8000` and open `http://localhost:8000/`. The existing Newbury Fixtures tab was published in the baseline.
 - The historical preview branches diverge from main. Start new review work from the current production base. The original chat, “00 – Newbury District Competitions Website”, is historical reference.
 

@@ -23,7 +23,7 @@ test('biggest win uses margin, highest scoring match uses combined goals',()=>{
  assert.equal(engine.answer(copy,'Newbury biggest win').items.length,2);
 });
 test('next fixtures distinguish expected date from confirmed date and omit completed past fixtures',()=>{
- const a=ask('Who are Newbury playing next?');assert.equal(a.items.length,1);assert.ok(a.items.every(s=>/16 Jan 2027/.test(s)));assert.doesNotMatch(a.items.join(' '),/Gloucester v Newbury.*5 Dec/);
+ const a=ask('Who are Newbury playing next?');assert.equal(a.items.length,1);assert.ok(a.items.every(s=>/Merton v Newbury.*9 Jan 2027.*Raynes Park Sports Ground/.test(s)));assert.doesNotMatch(a.items.join(' '),/Gloucester v Newbury.*5 Dec/);
  assert.doesNotMatch(a.text,/earlier scheduled fixture/);assert.doesNotMatch(a.items.join(' '),/21 Nov|Swansea/);
 });
 test('goals and clean sheets only include played matches',()=>{
@@ -61,7 +61,7 @@ test('National Cup wins agree across feeds and qualify the winners without inven
  assert.deepEqual(r.filter(t=>Number.isInteger(t[3])).map(t=>[t[1],t[3],t[4],t[2]]),[['Maidstone',0,4,'Canterbury'],['Hull',2,0,'Leeds'],['Brighton',3,1,'Bexley'],['Newcastle',1,1,'Barnsley'],['Liverpool',9,0,'Rugby'],['Merton',5,2,'SE Essex'],['Bolton',2,2,'Stockport'],['Swansea',2,7,'Newbury']]);
  const nb=feeds[0].entries.find(m=>m.id==='NB-23');
  assert.deepEqual([nb.date,nb.status,nb.home_score,nb.away_score],['2026-11-28','completed',2,7]);
- assert.match(ask('Newbury National Cup stage').text,/through to.*quarter-finals.*Swansea 2–7 Newbury.*Merton v Newbury.*Match date TBC.*Play by 9 Jan 2027/);
+ assert.match(ask('Newbury National Cup stage').text,/through to.*quarter-finals.*Swansea 2–7 Newbury.*Merton v Newbury.*9 Jan 2027.*Raynes Park Sports Ground/);
  assert.match(ask('Swansea National Cup stage').text,/eliminated in.*Round Three/);
  assert.match(ask('Liverpool National Cup stage').text,/through to.*quarter-finals.*Liverpool 9–0 Rugby/);
  assert.match(ask('Rugby National Cup stage').text,/eliminated in.*Round Three/);
@@ -132,13 +132,14 @@ test('A and B squads do not match their parent district as an opponent',()=>{
 test('quarter-final fixtures keep deadlines separate from confirmed dates',()=>{
  assert.equal(feeds[1].round4.length,4);
  assert.ok(feeds[1].round4.every(r=>r[3]===null&&r[4]===null&&r[5].playBy==='2027-01-09'));
- assert.equal(feeds[1].round4.filter(r=>r[5].matchDate).length,2);
+ assert.equal(feeds[1].round4.filter(r=>r[5].matchDate).length,3);
  const nb=feeds[0].entries.find(r=>r.id==='NB-30');
- assert.equal(nb.date,null);assert.equal(nb.home,'Merton');assert.equal(nb.play_by,'2027-01-09');
+ assert.equal(nb.date,'2027-01-09');assert.equal(nb.home,'Merton');assert.equal(nb.play_by,'2027-01-09');
  const fixtures=ask('Newbury National Cup fixtures');assert.equal(fixtures.items.length,1);
- assert.match(fixtures.items[0],/Merton v Newbury.*Date TBC; play by 9 Jan 2027/);
+ assert.match(fixtures.items[0],/Merton v Newbury.*9 Jan 2027.*Raynes Park Sports Ground/);
  const draw=ask('National Cup draw');assert.equal(draw.items.length,4);
- assert.match(draw.items[0],/Merton v Newbury.*Match date TBC/);
+ assert.match(draw.items[0],/Merton v Newbury.*9 Jan 2027/);
+ assert.match(draw.items[1],/Stockport v Liverpool.*Match date TBC.*Play by 9 Jan 2027/);
  assert.match(draw.items[2],/Canterbury v Brighton.*9 Jan 2027/);
  assert.equal(data.matches.filter(m=>m.competition==='national'&&m.round===4).length,3);
 });
@@ -185,7 +186,7 @@ test('assumed Counties Cup awards preserve source observations but never contrib
 test('named summaries combine match statistics with the correct published tables',()=>{
  const a=ask('Summarise Gloucester statistics');
  assert.match(a.text,/Gloucester:.*recorded played games.*goals scored/);
- assert.match(a.items.join(' '),/Counties League published table.*Gloucester.*8 pts.*P 5/);
+ assert.match(a.items.join(' '),/Counties League published table.*Gloucester.*9 pts.*P 6/);
  assert.ok(a.items.some(s=>s.startsWith('Counties Cup ·')));
  assert.match(ask('Newbury season summary').text,/10 wins, 1 draw and 6 losses from 17.*40 goals scored, 24 conceded.*2 advancement/);
  const sw=ask('Swansea A League Cup summary');
