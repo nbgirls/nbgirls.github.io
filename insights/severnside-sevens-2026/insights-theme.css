@@ -1,0 +1,26 @@
+/* Shared Newbury design materials; independent, frozen 11 December forecast. */
+:root{--orange:var(--blue);--win:#37c98b;--draw:#7bb4ff;--loss:#ff8899}
+body{background:radial-gradient(ellipse at 70% 0%,var(--glow),transparent 35%),var(--bg);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px}
+.hero{background:transparent;border-bottom:0;padding:24px 0 18px}
+.insights-back{display:inline-block;font-weight:650;font-size:13px;color:var(--accent);margin-bottom:14px;text-decoration:none}
+.insights-back:hover{text-decoration:underline}
+.hero h1{font-size:clamp(28px,3.2vw,42px);font-weight:650;letter-spacing:-1.4px;margin:4px 0}
+.hero .sub{color:var(--muted);font-size:14px}
+.eyebrow{font-size:12px;letter-spacing:.065em;font-weight:650}
+.hero-meta{margin-top:14px}.pill{border-color:var(--line);color:var(--muted);background:var(--inset-fill)}
+nav{background:transparent;border-color:var(--line)}nav .wrap{gap:8px 18px;padding-bottom:0}nav a{border-bottom:3px solid transparent;padding:10px 3px;color:var(--muted)}nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.card,details{background:var(--panel-fill);border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.kpi,.match{background:var(--inset-fill);border-color:var(--line);border-radius:12px}
+.kpi strong{font-weight:600;letter-spacing:-.7px}.kpi span,.sectionlead,.live{color:var(--muted)}
+h2{font-weight:650;letter-spacing:-.65px}h3{font-weight:650}
+button,select{background:var(--inset-fill);border-color:var(--line);border-radius:9px;color:var(--text)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#101214;box-shadow:0 0 14px var(--glow)}
+.track,.range{background:#303944;border-radius:6px}.fill{background:#718294;border-radius:6px}.fill.newbury,.newbury .fill{background:linear-gradient(90deg,#ad7848,var(--accent))}
+.range span{background:var(--accent)}.wdl{background:#303944;border-radius:6px}.wdl span:nth-child(1){background:var(--win)}.wdl span:nth-child(2){background:var(--draw)}.wdl span:nth-child(3){background:var(--loss)}
+.tablewrap{background:#131a22;border-color:var(--line);border-radius:12px}th{background:#1d2631;color:var(--muted)}td,th{border-color:#303a46}tbody tr:nth-child(even){background:#19212b}.scenario-table tr.active{background:#2b241e}
+.note{background:var(--inset-fill);border-left-color:var(--accent);color:var(--text);border-radius:0 12px 12px 0}
+summary{color:var(--text)}.poster{border-color:var(--line)}
+.foot{border-color:var(--line)}a,.rank-detail{color:var(--accent)}
+@media(max-width:560px){.hero{padding:18px 0 12px}.wrap{padding-inline:16px}nav .wrap{gap:0 12px}.card{padding:14px}.kpi{padding:12px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

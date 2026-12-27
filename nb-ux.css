@@ -1,0 +1,106 @@
+/* NB-UX01 · adapted from accepted Sports Insights UX-WP2 v1.2.
+   Semantic match outcomes remain independent of Newbury branding. */
+body{background:radial-gradient(ellipse at 70% 0%,var(--glow),transparent 35%),var(--bg);font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.wrap,.competition-nav{max-width:1280px;padding-inline:24px}
+.hero{padding:24px 0 0;background:transparent;border:0;overflow:visible}
+.hero:after{display:none}
+.hero .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+.club-identity{margin:0 0 18px;font-weight:700;letter-spacing:-.3px}
+.club-identity img{width:42px;height:42px}.club-identity small{color:var(--muted);letter-spacing:.02em}
+.hero h1{flex-basis:100%;font-size:clamp(27px,3.2vw,42px);font-weight:650;letter-spacing:-1.4px;margin:0 0 4px}
+.hero p{flex-basis:100%;font-size:14px;color:var(--muted);margin:0}
+.competition-nav{display:flex!important;gap:4px!important;flex-wrap:wrap;margin:18px auto 0!important;border-bottom:1px solid var(--line);padding-bottom:0}
+.competition-nav a{background:transparent;border:0;border-radius:0;border-bottom:3px solid transparent;min-height:46px;flex:1 1 auto;padding:10px 9px!important;font-size:.87rem!important;color:#b6c2ce;white-space:nowrap;font-weight:650}
+.competition-nav a[aria-current]{background:none;color:var(--accent);border-color:var(--accent)}.competition-nav a:hover{color:var(--accent)}
+main.wrap{padding-top:5px}main.wrap>section{margin-top:18px;margin-bottom:16px}
+.model,.competition-progress,.insight,.stat-strip,main.wrap>section.model,.archive-round{background:var(--panel-fill);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.model,main.wrap>section.model{padding:22px}.section-title h2,.model h2{font-weight:650;font-size:clamp(21px,2vw,25px);letter-spacing:-.6px}
+.model .section-title .section-kicker,.group-label{color:var(--accent);font-size:12px;letter-spacing:.065em;font-weight:650}
+.model .muted,.muted,.table-help,.table-key{color:var(--muted);font-size:13px}
+.page-jumps,.filter-controls{gap:5px;margin:14px 0 18px}
+.filter-controls{display:inline-flex;background:#080a0c;padding:4px;border-radius:11px}
+.page-jumps a,.filter-controls button{background:var(--inset-fill);border:1px solid var(--line);border-radius:9px;color:var(--text);font-weight:600}
+.filter-controls button{background:transparent;border-color:transparent;min-width:100px}
+.filter-controls button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#101214;box-shadow:0 0 14px var(--glow)}
+.match-row,.fixture,.outcome-card{background:var(--inset-fill);border-color:#394653;border-radius:12px;box-shadow:inset 0 1px #ffffff08}
+.outcome-card{border-top-color:#394653!important;border-bottom-color:#394653!important}
+.match-row:hover,.fixture:hover{transform:none;background:linear-gradient(130deg,#202b38,#151d26)}
+.match-meta{color:var(--accent);letter-spacing:.04em;font-size:11px;font-weight:650}
+.match-date,.match-teams,.team{font-weight:650}.match-note{color:var(--muted)}
+.score,.match-status .score{font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.group-label{margin:20px 0 6px}.outcome-key{font-size:12px;margin:12px 0;gap:8px 14px}
+.stat-strip{gap:1px;background:var(--line)}.stat{background:var(--panel-fill);border:0!important;padding:18px}
+.stat strong{font-size:27px;font-weight:600;letter-spacing:-.7px}.stat span{color:var(--muted);font-size:11px;letter-spacing:.04em}
+.table-wrap,.table-wrap td,.table-wrap th{background:#131a22!important;border-color:#303a46}
+.table-wrap th{color:#a9b9c6;font-size:11px;font-weight:650}
+.table-wrap th:nth-child(2),.table-wrap th:last-child{background:#1d2631!important}
+.table-wrap td:nth-child(2),.table-wrap td:last-child{background:#131a22!important}
+.table-wrap tr:has(a[href*="team=Newbury"]) td{background:#2b241e!important}
+.table-wrap tr:has(a[href*="team=Newbury"]) td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.table-wrap td:last-child{font-weight:750}
+.competition-progress .progress-summary{color:var(--text)}.competition-progress .progress-label small{color:var(--muted)}
+.progress-stages li.is-current{background:#ffad6310}.is-current .progress-marker{background:var(--accent)}
+.ask-launch{background:var(--accent);border:1px solid #ffc48e;color:#101214;box-shadow:0 5px 24px #0009,0 0 18px var(--glow);font-weight:700}
+.ask-dialog{background:var(--panel-fill);border-color:var(--line);color:var(--text);box-shadow:0 16px 70px #000b}
+.ask-close,.ask-suggestions button,.ask-team-picker select,.ask-input-row input,.ask-input-row .ask-mic{background:var(--inset-fill);border-color:var(--line);color:var(--text)}
+.ask-input-row button[type=submit]{background:var(--accent);color:#101214}.ask-question-text,.ask-result-link{color:var(--accent)}
+.ask-intro,.ask-footnote,.ask-voice-note{color:var(--muted)}.ask-turn{border-color:var(--line)}
+#profile.dashboard{font:inherit;--o:var(--accent);--g:var(--outcome-win);--d:var(--outcome-draw);--r:var(--outcome-loss);--m:var(--muted);--l:var(--line)}
+#profile.dashboard section,#profile.dashboard details{background:var(--panel-fill);border-color:var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+#profile.dashboard .cell,#profile.dashboard .match,#profile.dashboard select,#profile.dashboard button{background:var(--inset-fill);border-color:var(--line)}
+#profile.dashboard .match{border-left-color:var(--left);border-right-color:var(--right)}
+#profile.dashboard .cell b{font-size:27px;font-weight:600;letter-spacing:-.8px}
+#profile.dashboard .cell:nth-child(-n + 4){border-top-color:currentColor}
+#profile.dashboard .cap{letter-spacing:.07em;font-weight:650}
+#profile.dashboard h2{font-weight:650}#profile.dashboard .form b{font-weight:700}
+#profile.dashboard .tag{font-size:12px;font-weight:650;max-width:48%}
+#profile.dashboard .profile-intro{padding:12px 0}.team-link{text-decoration-color:#a9b9c680}
+.nb-performance{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.nb-widget{background:var(--inset-fill);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.nb-widget h3{margin:0 0 12px;font-size:15px;font-weight:650;color:var(--text)}
+.nb-ring-layout{display:flex;align-items:center;gap:15px}
+.nb-ring{--sweep:0%;flex:0 0 112px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--outcome-win) 0 var(--sweep),#303944 var(--sweep) 100%);display:grid;place-items:center;position:relative}
+.nb-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#19222d,#131921 73%);border:1px solid #323d4a}
+.nb-ring>div{position:relative;text-align:center;display:grid;gap:0}.nb-ring strong{font-size:29px;font-weight:600;line-height:1.15;color:var(--outcome-win)}.nb-ring span{font-size:11px;color:var(--muted)}
+.nb-goals {display:grid;gap:12px}.nb-metric{display:grid;grid-template-columns:minmax(70px,auto) minmax(20px,1fr) 30px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+.nb-metric i{height:9px;border-radius:6px;background:#303944;overflow:hidden}.nb-metric i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#379c87,var(--outcome-win))}
+.nb-metric.conceded i b{background:linear-gradient(90deg,#ad7848,var(--accent))}.nb-metric strong{text-align:right;color:var(--text)}
+.nb-ringsummary{font-size:13px;color:var(--muted)}.nb-ringsummary strong{color:var(--text)}
+footer{border-color:var(--line);color:var(--muted)}
+@media(min-width:1000px){body[data-nb-ux="fixtures"] #timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-nb-ux="fixtures"] #timeline h3{grid-column:1/-1}body[data-nb-ux="fixtures"] .match-row{grid-template-columns:92px minmax(0,1fr) 88px;padding:14px}}
+@media(max-width:780px){.wrap,.competition-nav{padding-inline:16px}.hero{padding-top:18px}.hero h1{font-size:28px}.hero p{font-size:13px}.competition-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important}.competition-nav a{white-space:normal;line-height:1.3;min-width:0;font-size:12px!important;text-align:center}.model,main.wrap>section.model{padding:16px 13px}.filter-controls{width:100%;display:flex}.filter-controls button{flex:1;min-width:0;padding-inline:8px}.nb-performance{grid-template-columns:1fr}.nb-widget{padding:14px}.nb-ring{flex-basis:100px}.nb-ring strong{font-size:26px}.stat{padding:14px}.stat strong{font-size:24px}#profile.dashboard .cell b{font-size:23px}.outcome-key .key-explanation{font-size:11px}.match-row .match-status{font-size:12px}.match-row .match-date{font-size:12px}.match-teams{font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+#profile.dashboard .profile-intro+section>.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#profile.dashboard .nb-goal-diff{margin-top:14px;font-size:13px;color:var(--muted)}
+#profile.dashboard .nb-goal-diff strong{color:var(--text)}
+/* Make the league's actual table the primary information on mobile. */
+body[data-nb-ux="league"] .table-help{margin-bottom:8px}
+@media(max-width:780px){body[data-nb-ux="league"] .page-jumps{margin:10px 0}body[data-nb-ux="league"] .outcome-key{margin:10px 0}body[data-nb-ux="league"] #standings-section{margin-top:12px}}
+
+/* NB-UX03/04 · common materials for tournament panels and controls. */
+.competition-progress h2,.kicker,.eyebrow{color:var(--accent);letter-spacing:.07em;font-weight:650}
+.progress-stages li{border-color:var(--line);color:var(--muted);padding:12px 8px 8px}
+.progress-stages li.is-earlier,.progress-stages li.is-complete,.progress-stages li.is-current{border-color:var(--accent)}
+.progress-stages li.is-current{background:radial-gradient(ellipse at 10% 0%,var(--glow),transparent 95%),var(--inset-fill)}
+.progress-stages li.is-complete .progress-marker,.progress-stages li.is-earlier .progress-marker{color:var(--accent);border-color:var(--accent)}
+.progress-stages li.is-current .progress-marker{color:#101214}
+.progress-stages li.is-earlier .progress-stage-status,.progress-stages li.is-complete .progress-stage-status,.progress-stages li.is-current .progress-stage-status{color:var(--accent)}
+.progress-stage-status{color:var(--muted)}
+.finals-highlight,.newbury-summary{background:radial-gradient(ellipse at 10% 0%,var(--glow),transparent 90%),var(--panel-fill)}
+.finals-highlight{border-radius:0 12px 12px 0;border-left:3px solid var(--accent)}
+.archive-round>summary{font-weight:650}
+.archive-round>summary::marker,details summary::marker{color:var(--accent)}
+.filter-controls button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.filter-controls button:not(:disabled):hover,.page-jumps a:hover{border-color:var(--accent)}
+.table-wrap th,.table-wrap td{font-variant-numeric:tabular-nums}
+.table-wrap tbody tr:hover td{background:#202a35!important}
+.table-wrap tbody tr:has(a[href*="team=Newbury"]) td,.table-wrap .newbury-sevens-row>*,.table-wrap .newbury-finals-row>*{background:#2b241e!important}
+.round-byes{background:var(--inset-fill);border-color:var(--line)}
+#profile.dashboard .tag{color:var(--text)}
+#profile.dashboard .match a,.team a,.match-teams a{color:var(--text)}
+#profile.dashboard .cell{min-width:0}
+.ask-dialog .ask-input-row .ask-mic[aria-pressed=true]{background:#8c2525;color:#fff;border-color:#ff8899}
+.ask-dialog .ask-input-row .ask-mic:disabled{cursor:not-allowed}
+.ask-dialog .ask-suggestions button:hover,.ask-dialog .ask-close:hover{border-color:var(--accent)}
+.ask-dialog .ask-input-row .ask-mic:focus-visible,.ask-dialog :focus-visible{outline-color:var(--accent)}
+@media(max-width:780px){.progress-stages li{padding:10px 5px 8px}.fixture .team{overflow-wrap:anywhere}.finals-table-section>summary{line-height:1.4}}

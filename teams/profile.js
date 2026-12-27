@@ -77,7 +77,14 @@
       .map((t) => "<option>" + esc(t) + "</option>")
       .join("");
     pick.onchange = () => location.assign(TeamProfiles.profileUrl(pick.value));
-    function stats(s, points) {
+    // Presentation-only widgets computed from the existing season aggregates.
+    function performance(s) {
+      if (!s.played) return "";
+      const win= Math.round(100*s.w/s.played);
+      const max=Math.max(s.gf,s.ga,1);
+      return '<div class="nb-performance"><div class="nb-widget"><h3>Win rate</h3><div class="nb-ring-layout"><div class="nb-ring" style="--sweep:'+win+'%" role="img" aria-label="'+win+' percent wins"><div><strong>'+win+'%</strong><span>Win rate</span></div></div><div class="nb-ringsummary"><strong>'+s.w+'</strong> wins from <strong>'+s.played+'</strong> played</div></div></div><div class="nb-widget"><h3>Goals</h3><div class="nb-goals">'+[[s.gf,"Scored",""],[s.ga,"Conceded","conceded"]].map(([v,label,cls])=>'<div class="nb-metric '+cls+'"><span>'+label+'</span><i aria-hidden="true"><b style="width:'+100*v/max+'%"></b></i><strong>'+v+'</strong></div>') .join('')+'</div><p class="nb-goal-diff">Goal difference <strong>'+diff(s.gf-s.ga)+'</strong></p></div></div>';
+    }
+    function stats(s, points, overview = false) {
       let values = [
           s.played,
           s.w,
@@ -101,6 +108,7 @@
       return (
         "<div class=grid>" +
         values
+          .slice(0, overview ? 4 : values.length)
           .map(
             (v, i) =>
               '<div class=cell style="color:' +
@@ -338,7 +346,7 @@
         "L" +
         (r && k !== "league" ? " · " + rank(r.position) + " in group" : "") +
         '</small></span><span class=tag style="color:' +
-        colors[color] +
+        (color === 1 ? "var(--outcome-postponed)" : colors[color]) +
         '">' +
         esc(tag || "Awaiting results") +
         "</span></summary>" +
@@ -512,21 +520,10 @@
             "</div></div>"
           : "") +
         "</div><section><h2>Season record</h2>" +
-        stats(s) +
+        stats(s, undefined, true) +
+        performance(s) +
         (s.played
-          ? "<div class=bar>" +
-            [s.w, s.d, s.l]
-              .map((x, i) =>
-                x
-                  ? '<i style="flex:' +
-                    x +
-                    ";background:" +
-                    colors[i] +
-                    '"></i>'
-                  : "",
-              )
-              .join("") +
-            "</div><p>" +
+          ? "<p>" +
             s.clean +
             " clean sheet" +
             (s.clean === 1 ? "" : "s") +
