@@ -158,7 +158,14 @@ test('both Sevens draws contain exactly ten distinct pairings and four fixtures 
  const east=ask('Sevens East group table');assert.equal(east.path,'sevens-cup/');assert.match(east.items.join(' '),/Woking A.*Woking B/);
  const west=ask('Newbury Sevens group');assert.match(west.text,/Published regional standings/);assert.match(west.items.join(' '),/Gloucester A.*Gloucester B.*Newbury.*Oxford.*Stroud/);
  assert.equal(ask('Newbury Sevens fixtures').path,'sevens-cup/');
- assert.match(ask('Sevens finals').text,/17 Apr 2027.*not confirmed/);
+ const finals=ask('Sevens finals');assert.match(finals.text,/17 Apr 2027.*not confirmed/);
+ assert.deepEqual(finals.items,['Champions Cup','St Albans','Reigate & Banstead','Woking A','Gloucester A','Gloucester B','Plate Cup','Merton','Newbury','Stroud','Oxford','Woking B']);
+ assert.match(ask('Newbury Sevens finals').text,/Newbury are listed in the Plate Cup/);
+ assert.deepEqual(ask('Sevens Plate Cup teams').items,['Plate Cup','Merton','Newbury','Stroud','Oxford','Woking B']);
+ assert.match(ask('Gloucester A Sevens qualified').text,/Gloucester are listed in the Champions Cup/);
+ assert.match(ask('Woking B Sevens finals').text,/Woking B are listed in the Plate Cup/);
+ assert.equal(s.finals.venue,null);assert.deepEqual(s.finals.fixtures,[]);
+ assert.equal(feeds[0].entries.find(e=>e.id==='NB-25').event_name,'Plate Cup');
  assert.match(ask('Newbury wins').text,/10 wins, 1 draw and 6 losses from 17/);
 });
 

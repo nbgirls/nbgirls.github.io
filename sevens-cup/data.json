@@ -1,14 +1,40 @@
 {
   "competition": "Southern Counties 7-a-side Cup",
   "season": "2026/27",
-  "checked_on": "2026-12-12",
+  "checked_on": "2026-12-29",
   "regional_date": "2026-12-12",
   "finals": {
     "date": "2027-04-17",
-    "allocation": null,
+    "allocation": "published",
     "venue": null,
     "fixtures": [],
-    "date_basis": "Existing Newbury district schedule; see research/sevens-cup-schedule.md"
+    "date_basis": "Existing Newbury district schedule; see research/sevens-cup-schedule.md",
+    "groups": [
+      {
+        "id": "champions",
+        "name": "Champions Cup",
+        "teams": [
+          "St Albans",
+          "Reigate & Banstead",
+          "Woking A",
+          "Gloucester A",
+          "Gloucester B"
+        ]
+      },
+      {
+        "id": "plate",
+        "name": "Plate Cup",
+        "teams": [
+          "Merton",
+          "Newbury",
+          "Stroud",
+          "Oxford",
+          "Woking B"
+        ]
+      }
+    ],
+    "source": "https://www.gpsfa.com/southern-counties-league-cup/",
+    "allocation_checked_on": "2026-12-29"
   },
   "points_system": null,
   "tie_break_order": null,

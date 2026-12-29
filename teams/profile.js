@@ -182,8 +182,11 @@
           );
       }
       if (k === "sevens") {
-        tag = "Finals allocation pending";
-        color = 1;
+        const finals = D.sevens.finals;
+        const allocation = finals.groups?.find((e) => e.teams.map(C).includes(n));
+        tag = allocation ? "Finals · " + allocation.name : "Finals allocation pending";
+        if (!allocation) color = 1;
+        else notes.push(allocation.name + " on " + date(finals.date) + ". Group: " + allocation.teams.join(", ") + ". Venue and match schedule TBC.");
       }
       if (k === "national" || k === "cup") {
         let stages =

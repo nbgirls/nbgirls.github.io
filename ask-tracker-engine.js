@@ -120,6 +120,14 @@
       }
       return reply(`${team}${competition?' · '+labels[competition]:''}: ${noun(totals.w,'win','wins')}, ${noun(totals.d,'draw','draws')} and ${noun(totals.l,'loss','losses')} from ${totals.played} recorded played games; ${totals.gf} goals scored, ${totals.ga} conceded and ${totals.clean} clean sheets.${totals.awards?' Plus '+totals.awards+' advancement(s) without playing.':''} Played totals use match scorelines; published table figures are shown separately. Shootout progression does not change a drawn match score. Coverage is limited to stored competitions.`,items,competition?pages[competition]:team==='Newbury'?'newbury-fixtures/':'southern-counties-league/');
     }
+    if(competition==='sevens'&&data.sevens&&/final|plate|champions|qualified|qualif|progress|stage|allocation|through/.test(q)&&!/results?|how many.*(?:won|win|lost|loss|draw|played)/.test(q)){
+      const finals=data.sevens.finals,groups=finals.groups||[];
+      if(!groups.length)return reply('Sevens Cup Finals / Plate listed for '+dateLabel(finals.date)+'. Allocation, venue and opponents are not confirmed.',[],pages.sevens);
+      const selection=/\bplate\b/.test(q)?groups.filter(g=>g.id==='plate'):/\bchampions\b/.test(q)?groups.filter(g=>g.id==='champions'):found.length===1?groups.filter(g=>g.teams.some(t=>canonical(t)===team)):groups;
+      const allocation=found.length===1?groups.find(g=>g.teams.some(t=>canonical(t)===team)):null;
+      const detail=allocation?team+' are listed in the '+allocation.name+'. ':found.length===1?'No allocation recorded for '+team+'. ':'';
+      return reply('Sevens Cup finals groups published for '+dateLabel(finals.date)+'. '+detail+'Venue and individual match schedule are not confirmed.',selection.flatMap(g=>[g.name,...g.teams]),pages.sevens);
+    }
     if(competition==='sevens'&&data.sevens&&/table|standing|position|points|leading|top of|rank|groups?|teams|entrants/.test(q)){
       const region=/\beast\b/.test(q)?'east':/\bwest\b/.test(q)?'west':data.sevens.groups.find(g=>g.standings.some(t=>canonical(t.name)===team))?.id||'west';
       const groups=/both|all groups/.test(q)?data.sevens.groups:data.sevens.groups.filter(g=>g.id===region);
@@ -144,7 +152,7 @@
         const event=data.lc.finals.events.find(e=>e.teams.some(t=>canonical(t)===team));
         return event?reply(`${team} are listed in the ${event.name} on ${dateLabel(data.lc.finals.date)} at ${event.location}.`,event.teams,pages.leagueCup):reply(`No League Cup finals allocation is recorded for ${team}.`,[],pages.leagueCup);
       }
-      if(competition==='sevens'&&data.sevens) return reply('Sevens Cup: regional tournaments on '+dateLabel(data.sevens.regional_date)+'; Finals / Plate listed for '+dateLabel(data.sevens.finals.date)+'. Newbury’s allocation, venue and opponents are not confirmed.',[],pages.sevens);
+      if(competition==='sevens'&&data.sevens) return reply('Sevens Cup: regional tournaments on '+dateLabel(data.sevens.regional_date)+'; Finals / Plate listed for '+dateLabel(data.sevens.finals.date)+'.',[],pages.sevens);
       if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals, third-place play-off and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
       const quarterDraw=data.national.round4||[];
       const quarterInfo=r=>r[1]+' v '+r[2]+' · '+(r[5]?.matchDate?dateLabel(r[5].matchDate):'Match date TBC')+(r[5]?.venue?' · '+r[5].venue:'')+(r[5]?.matchDate?'':' · Play by '+dateLabel(r[5]?.playBy||data.national.round_dates.quarterFinals.playBy));

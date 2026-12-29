@@ -4,6 +4,21 @@
  const dateLabel=s=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
  let data,region='west',filter='all';
  const list=document.getElementById('sevens-fixtures');
+ function renderFinals(){
+  const root=document.getElementById('finals-groups');
+  const groups=data.finals.groups||[];
+  root.textContent='';
+  if(!groups.length){root.textContent='Finals allocation to be confirmed.';return;}
+  const summary=document.createElement('p');
+  summary.className='muted';
+  summary.textContent='Published groups · '+(data.finals.venue||'Venue and match schedule TBC');
+  root.appendChild(summary);
+  for(const g of groups){
+   const section=document.createElement('section');section.className='finals-table-section';
+   section.innerHTML='<h3>'+safe(g.name)+'</h3><div class="table-wrap"><table aria-label="'+safe(g.name)+' entrants"><thead><tr><th scope="col">Team</th></tr></thead><tbody>'+g.teams.map(t=>'<tr'+(t==='Newbury'?' class="newbury-finals-row"':'')+'><th scope="row">'+safe(t)+'</th></tr>').join('')+'</tbody></table></div>';
+   root.appendChild(section);
+  }
+ }
  function render(){
   const group=data.groups.find(g=>g.id===region),started=group.standings.some(t=>t.played>0);
   document.getElementById('group-heading').textContent=group.name+' group';
@@ -32,5 +47,5 @@
  }
  document.querySelectorAll('[data-sevens-region]').forEach(b=>b.addEventListener('click',()=>{region=b.dataset.sevensRegion;filter='all';render();}));
  document.querySelectorAll('[data-sevens-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.sevensFilter;render();}));
- fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(d=>{data=d;render();}).catch(()=>{list.textContent='The Sevens fixtures could not be loaded. Please refresh the page.';});
+ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(d=>{data=d;render();renderFinals();}).catch(()=>{list.textContent='The Sevens fixtures could not be loaded. Please refresh the page.';});
 })();

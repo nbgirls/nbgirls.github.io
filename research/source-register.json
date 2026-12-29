@@ -1,5 +1,5 @@
 {
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-29",
   "scope": "2026/27 U11 district girls; exact competition required",
   "full_refresh_order": [
     {
@@ -40,8 +40,9 @@
         "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
         "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
       ],
-      "method": "Read both groups, dates, entrants and fixture list. Newbury currently West. Do not infer venue from group name.",
-      "tracker_path": "sevens-cup/data.json"
+      "method": "Read both groups, dates, entrants and fixture list. Newbury currently West. Do not infer venue from group name. Check the separately published April finals groups and dates on GPSFA; do not invent pairings or venue.",
+      "tracker_path": "sevens-cup/data.json",
+      "cross_check": "https://www.gpsfa.com/southern-counties-league-cup/"
     },
     {
       "order": 6,

@@ -52,11 +52,13 @@
     if (kind === 'sevens') {
       const matches=data.groups.flatMap(g=>g.fixtures);
       const finished=matches.length>0&&matches.every(f=>f.status==='completed'||Boolean(f.winner));
-      return {title:'Tournament journey',summary:finished?'Regional tournaments complete':'Regional tournaments · '+formatDate(data.regional_date),
-        mode:finished?'Finals / Plate ahead':'Draw published',active:finished?1:0,earlier:'Complete',
+      const allocated=Boolean(data.finals.groups?.length);
+      const newburyGroup=data.finals.groups?.find(g=>g.teams.includes('Newbury'));
+      return {title:'Tournament journey',summary:allocated?'Finals groups published':finished?'Regional tournaments complete':'Regional tournaments · '+formatDate(data.regional_date),
+        mode:allocated?'Groups confirmed':finished?'Finals / Plate ahead':'Draw published',active:finished?1:0,earlier:'Complete',
         stages:[
           {label:'Regional tournaments',detail:formatDate(data.regional_date)+' · East / West',complete:finished},
-          {label:'Finals / Plate',detail:formatDate(data.finals.date)+' · Allocation TBC'},
+          {label:'Finals / Plate',detail:formatDate(data.finals.date)+' · '+(newburyGroup?'Newbury · '+newburyGroup.name:allocated?'Groups published':'Allocation TBC')},
           {label:'Trophies decided',detail:'Winners to be confirmed',symbol:'★'}
         ]};
     }

@@ -1,0 +1,85 @@
+{
+  "checked_on": "2026-12-29",
+  "observations": [
+    {
+      "url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "result": "Live rounds 1–4 inspected; no new result or quarter-final fixture change."
+    },
+    {
+      "url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "result": "16 played results, 26 fixtures, standings unchanged."
+    },
+    {
+      "url": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+      "result": "Fixtures and bracket unchanged; existing advancement discrepancies unresolved."
+    },
+    {
+      "url": "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH",
+      "result": "21 results, table unchanged."
+    },
+    {
+      "url": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI",
+      "result": "28 results and group tables unchanged."
+    },
+    {
+      "url": "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
+      "result": "10 regional scores and table unchanged."
+    },
+    {
+      "url": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9",
+      "result": "10 regional scores and table unchanged."
+    },
+    {
+      "url": "https://www.gpsfa.com/southern-counties-league-cup/",
+      "result": "League Cup allocation unchanged; separate Sevens Round Two girls' groups now published.",
+      "finals_date": "2027-04-17",
+      "groups": [
+        {
+          "id": "champions",
+          "name": "Champions Cup",
+          "teams": [
+            "St Albans",
+            "Reigate & Banstead",
+            "Woking A",
+            "Gloucester A",
+            "Gloucester B"
+          ]
+        },
+        {
+          "id": "plate",
+          "name": "Plate Cup",
+          "teams": [
+            "Merton",
+            "Newbury",
+            "Stroud",
+            "Oxford",
+            "Woking B"
+          ]
+        }
+      ],
+      "venue": null,
+      "fixtures": []
+    },
+    {
+      "url": "https://leaguehub365.com/c/2WPJygKMuRRV8BVm5NpQ",
+      "result": "Entry list only; no individual fixtures."
+    },
+    {
+      "url": "https://www.gpsfa.com/gpsfa-girls-district-squad/",
+      "result": "Gloucester schedule corroborates 19 Dec Woking result and future Newbury dates."
+    },
+    {
+      "url": "https://www.gpsfa.com/southern-counties-cup/",
+      "result": "Incomplete access."
+    },
+    {
+      "url": "https://www.gpsfa.com/information-board/",
+      "result": "Incomplete access."
+    },
+    {
+      "url": "https://www.gpsfa.com/newsdesk/",
+      "result": "Incomplete access."
+    }
+  ],
+  "limitations": "No unseen source is treated as checked. Existing source discrepancies retained; not evidence of new results. No venue or individual final fixtures inferred."
+}
