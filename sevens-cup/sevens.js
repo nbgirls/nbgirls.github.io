@@ -2,41 +2,22 @@
  'use strict';
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dateLabel=s=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
- let data,region='west',filter='all';
- const list=document.getElementById('sevens-fixtures');
- function renderFinals(){
-  const root=document.getElementById('finals-groups');
-  const groups=data.finals.groups||[];
-  root.textContent='';
-  if(!groups.length){root.textContent='Finals allocation to be confirmed.';return;}
-  const summary=document.createElement('p');
-  summary.className='muted';
-  summary.textContent='Published groups · '+(data.finals.venue||'Venue and match schedule TBC');
-  root.appendChild(summary);
-  for(const g of groups){
-   const section=document.createElement('section');section.className='finals-table-section';
-   section.innerHTML='<h3>'+safe(g.name)+'</h3><div class="table-wrap"><table aria-label="'+safe(g.name)+' entrants"><thead><tr><th scope="col">Team</th></tr></thead><tbody>'+g.teams.map(t=>'<tr'+(t==='Newbury'?' class="newbury-finals-row"':'')+'><th scope="row">'+safe(t)+'</th></tr>').join('')+'</tbody></table></div>';
-   root.appendChild(section);
-  }
- }
- function render(){
-  const group=data.groups.find(g=>g.id===region),started=group.standings.some(t=>t.played>0);
-  document.getElementById('group-heading').textContent=group.name+' group';
-  document.getElementById('table-caption').textContent=started?'Published regional standings.':'Teams are unranked until results are recorded.';
-  document.getElementById('fixtures-kicker').textContent=group.name.toUpperCase()+' · '+group.fixtures.length+' FIXTURES';
-  document.getElementById('fixtures-date').textContent=dateLabel(data.regional_date);
-  const table=document.getElementById('sevens-table');table.textContent='';
-  group.standings.forEach((t,i)=>{
-   const row=document.createElement('tr');if(t.name==='Newbury')row.className='newbury-sevens-row';
-   row.innerHTML='<td>'+(started?i+1:'—')+'</td><th scope="row">'+safe(t.name)+'</th>'+['played','won','drawn','lost','goals_for','goals_against','points'].map(k=>'<td>'+t[k]+'</td>').join('');
+ const columns=['played','won','drawn','lost','goals_for','goals_against','points'];
+ let data,region='west',filter='all',finalsGroup='plate';
+ const byId=id=>document.getElementById(id);
+ function renderTable(table,rows){
+  table.textContent='';
+  rows.forEach(t=>{
+   const row=document.createElement('tr');
+   if(t.name==='Newbury')row.className='newbury-sevens-row';
+   row.innerHTML='<td>'+safe(t.position??'—')+'</td><th scope="row">'+safe(t.name)+'</th>'+columns.map(k=>'<td>'+safe(t[k]??'—')+'</td>').join('');
    table.appendChild(row);
   });
-  const newburyButton=document.querySelector('[data-sevens-filter="newbury"]');newburyButton.disabled=!group.standings.some(t=>t.name==='Newbury');
-  if(newburyButton.disabled)filter='all';
-  document.querySelectorAll('[data-sevens-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sevensRegion===region)));
-  document.querySelectorAll('[data-sevens-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sevensFilter===filter)));
+ }
+ function renderFixtures(list,fixtures,empty){
   list.textContent='';
-  for(const f of group.fixtures.filter(f=>filter==='all'||[f.home,f.away].includes('Newbury'))){
+  if(!fixtures.length){const p=document.createElement('p');p.className='muted';p.textContent=empty;list.appendChild(p);return;}
+  for(const f of fixtures){
    const played=f.status==='completed'&&Number.isInteger(f.home_score)&&Number.isInteger(f.away_score);
    const outcome=MatchOutcome.classify(f.home,f.away,played?f.home_score:null,played?f.away_score:null,f.winner);
    const card=document.createElement('div');card.className='fixture'+(played?' complete':'');card.dataset.fixtureId=f.id;
@@ -45,7 +26,51 @@
    list.appendChild(card);
   }
  }
- document.querySelectorAll('[data-sevens-region]').forEach(b=>b.addEventListener('click',()=>{region=b.dataset.sevensRegion;filter='all';render();}));
- document.querySelectorAll('[data-sevens-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.sevensFilter;render();}));
- fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(d=>{data=d;render();renderFinals();}).catch(()=>{list.textContent='The Sevens fixtures could not be loaded. Please refresh the page.';});
+ function renderFinals(){
+  const finals=data.finals,groups=finals.groups||[];
+  const group=groups.find(g=>g.id===finalsGroup);
+  document.querySelectorAll('[data-sevens-finals]').forEach(b=>{
+   b.disabled=!groups.some(g=>g.id===b.dataset.sevensFinals);
+   b.setAttribute('aria-pressed',String(b.dataset.sevensFinals===finalsGroup));
+  });
+  byId('finals-date').textContent=dateLabel(finals.date).toUpperCase();
+  byId('finals-fixtures-date').textContent=dateLabel(finals.date)+(finals.venue?' · '+finals.venue:' · Venue TBC');
+  if(!group){
+   byId('finals-caption').textContent='Finals allocation to be confirmed.';
+   renderTable(byId('sevens-finals-table'),[]);
+   renderFixtures(byId('sevens-finals-fixtures'),[],'Match schedule TBC.');
+   return;
+  }
+  byId('finals-heading').textContent=group.name;
+  byId('finals-fixtures-kicker').textContent=group.name.toUpperCase();
+  const fixtures=(finals.fixtures||[]).filter(f=>f.group===group.id||(!f.group&&group.teams.includes(f.home)&&group.teams.includes(f.away)));
+  const published=group.standings?.length?group.standings:null;
+  const scoresRecorded=fixtures.some(f=>f.status==='completed'&&Number.isInteger(f.home_score)&&Number.isInteger(f.away_score));
+  // Only published standings determine rank/points. If scores arrive first, show the recorded W/D/L and goals without assuming points or tie-breaks.
+  const rows=published||[...group.teams].sort((a,b)=>a.localeCompare(b,'en-GB')).map(name=>{
+   const matches=fixtures.filter(f=>f.status==='completed'&&Number.isInteger(f.home_score)&&Number.isInteger(f.away_score)&&[f.home,f.away].includes(name));
+   const scores=matches.map(f=>f.home===name?[f.home_score,f.away_score]:[f.away_score,f.home_score]);
+   return {name,position:null,played:scores.length,won:scores.filter(s=>s[0]>s[1]).length,drawn:scores.filter(s=>s[0]===s[1]).length,lost:scores.filter(s=>s[0]<s[1]).length,goals_for:scores.reduce((n,s)=>n+s[0],0),goals_against:scores.reduce((n,s)=>n+s[1],0),points:scoresRecorded?null:0};
+  });
+  byId('finals-caption').textContent=published?'Published finals standings.':scoresRecorded?'Recorded results · positions and points awaiting published standings.':'Awaiting first results.';
+  renderTable(byId('sevens-finals-table'),rows);
+  renderFixtures(byId('sevens-finals-fixtures'),fixtures,'Match schedule TBC.');
+ }
+ function render(){
+  const group=data.groups.find(g=>g.id===region),started=group.standings.some(t=>t.played>0);
+  byId('group-heading').textContent=group.name+' group';
+  byId('table-caption').textContent=started?'Published regional standings.':'Teams are unranked until results are recorded.';
+  byId('fixtures-kicker').textContent=group.name.toUpperCase()+' · '+group.fixtures.length+' FIXTURES';
+  byId('fixtures-date').textContent=dateLabel(data.regional_date);
+  renderTable(byId('sevens-table'),group.standings.map((t,i)=>({...t,position:started?t.position??i+1:null})));
+  const newburyButton=document.querySelector('[data-sevens-filter="newbury"]');newburyButton.disabled=!group.standings.some(t=>t.name==='Newbury');
+  if(newburyButton.disabled)filter='all';
+  document.querySelectorAll('[data-sevens-region]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sevensRegion===region)));
+  document.querySelectorAll('[data-sevens-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sevensFilter===filter)));
+  renderFixtures(byId('sevens-fixtures'),group.fixtures.filter(f=>filter==='all'||[f.home,f.away].includes('Newbury')),'No fixtures recorded.');
+ }
+ document.querySelectorAll('[data-sevens-region]').forEach(b=>b.addEventListener('click',()=>{if(!data)return;region=b.dataset.sevensRegion;filter='all';render();}));
+ document.querySelectorAll('[data-sevens-filter]').forEach(b=>b.addEventListener('click',()=>{if(!data)return;filter=b.dataset.sevensFilter;render();}));
+ document.querySelectorAll('[data-sevens-finals]').forEach(b=>b.addEventListener('click',()=>{if(!data)return;finalsGroup=b.dataset.sevensFinals;renderFinals();}));
+ fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(d=>{data=d;renderFinals();render();}).catch(()=>{byId('finals-caption').textContent='Standings could not be loaded. Please refresh.';byId('sevens-fixtures').textContent='The Sevens fixtures could not be loaded. Please refresh the page.';});
 })();

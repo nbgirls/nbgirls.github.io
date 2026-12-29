@@ -126,6 +126,13 @@
       const selection=/\bplate\b/.test(q)?groups.filter(g=>g.id==='plate'):/\bchampions\b/.test(q)?groups.filter(g=>g.id==='champions'):found.length===1?groups.filter(g=>g.teams.some(t=>canonical(t)===team)):groups;
       const allocation=found.length===1?groups.find(g=>g.teams.some(t=>canonical(t)===team)):null;
       const detail=allocation?team+' are listed in the '+allocation.name+'. ':found.length===1?'No allocation recorded for '+team+'. ':'';
+      if(/\b(table|standings?|points|position|ranking)\b/.test(q)){
+        const rows=selection.flatMap(g=>{
+          const hasScores=(finals.fixtures||[]).some(f=>f.status==='completed'&&(f.group===g.id||(!f.group&&g.teams.includes(f.home)&&g.teams.includes(f.away))));
+          return [g.name,...(g.standings?.length?g.standings.map(tableLine):[...g.teams].sort((a,b)=>a.localeCompare(b,'en-GB')).map(t=>t+' · Unranked · '+(hasScores?'Standings TBC':'0 pts · P 0 · W 0 D 0 L 0')))];
+        });
+        return reply('Sevens Cup finals · '+dateLabel(finals.date)+'. '+detail+(selection.every(g=>g.standings?.length)?'Published standings.':'Unpublished positions and points are not inferred.'),rows,pages.sevens);
+      }
       return reply('Sevens Cup finals groups published for '+dateLabel(finals.date)+'. '+detail+'Venue and individual match schedule are not confirmed.',selection.flatMap(g=>[g.name,...g.teams]),pages.sevens);
     }
     if(competition==='sevens'&&data.sevens&&/table|standing|position|points|leading|top of|rank|groups?|teams|entrants/.test(q)){

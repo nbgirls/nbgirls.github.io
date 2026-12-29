@@ -25,3 +25,8 @@ Added Sevens Cup navigation on all six pages, preserving two-column mobile navig
 ## 29 December 2026 — April Sevens finals groups published
 
 GPSFA (https://www.gpsfa.com/southern-counties-league-cup/), Sevens Round Two, lists the 17 April 2027 girls’ Champions Cup: St Albans, Reigate & Banstead, Woking A, Gloucester A, Gloucester B; Plate Cup: Merton, Newbury, Stroud, Oxford, Woking B. No venue or individual fixture schedule confirmed. Allocation is newly verified, not necessarily published today. Regional LeagueHub365 results, scores and standings unchanged. Record the April event once in Newbury Fixtures; group membership is not an individual fixture or played result. Update Sevens display, tournament journey, team profiles and Q&A from the same finals groups. Keep the archived statistical preview unchanged.
+
+
+## 29 December 2026 — finals-first presentation
+
+Promoted the April finals above the completed regional stage, with Plate Cup selected by default and a Champions Cup toggle. Both tables use the same nine columns and row highlighting as the regional standings. Until results are recorded, entrants are alphabetical, positions unranked and counts zero. Finals fixtures render only when published; when scores arrive before standings, match counts and goals can be calculated but points and rankings remain unassigned until supplied by the organiser. Regional scores and forecast archive remain unchanged.

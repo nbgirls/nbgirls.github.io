@@ -228,3 +228,8 @@ test('first-team aliases share a profile and B squads retain their own fixtures'
   assert.ok(data.teams.includes(name+' B'));
  }
 });
+
+test('April finals standings are separate from regional results',()=>{
+ const plate=ask('Sevens Plate Cup table');assert.match(plate.text,/17 Apr 2027/);assert.equal(plate.items.length,6);assert.match(plate.items[2],/Newbury · Unranked · 0 pts/);assert.ok(plate.items.slice(1).every(s=>/P 0/.test(s)));
+ const champions=ask('Sevens Champions Cup standings');assert.equal(champions.items.length,6);assert.ok(champions.items.some(s=>s.startsWith('Gloucester A · Unranked')));
+});
